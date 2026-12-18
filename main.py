@@ -47,6 +47,12 @@ def check_gate(text: str) -> None:
     assert text.count("\n- ") == 3, "expected a three-item feature list"
     assert text.rstrip().endswith("arrive with a story worth the wait.")
     assert "Download Late" in text
+    # The sponsor's own cap: the excuse itself, quoted in the
+    # listing, must stand alone as one line of at most 160
+    # characters, so it can be copied and sent as it is.
+    excuse = text.split('sounds human: "', 1)[1].split('"', 1)[0]
+    assert "\n" not in excuse, "the excuse must be one line"
+    assert len(excuse) <= 160, f"excuse is {len(excuse)} characters"
 
 
 def main() -> None:
